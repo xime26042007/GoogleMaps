@@ -1,0 +1,26 @@
+{
+  "lat": 4.6097,
+  "lng": -74.0817,
+  "nombre": "Punto de Control",
+  "mensaje": "Este es el marcador cargado desde tu base de datos JSON.",
+  "puntos_adicionales": [
+    {
+      "lat": 4.6121,
+      "lng": -74.0760,
+      "nombre": "Parque Principal",
+      "descripcion": "Un hermoso parque en el centro"
+    },
+    {
+      "lat": 4.6090,
+      "lng": -74.0885,
+      "nombre": "Centro Comercial",
+      "descripcion": "Tiendas y restaurantes"
+    },
+    {
+      "lat": 4.6156,
+      "lng": -74.0759,
+      "nombre": "Biblioteca",
+      "descripcion": "Biblioteca pública"
+    }
+  ]
+}

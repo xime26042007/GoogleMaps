@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Explorer</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Google Maps</h1>
+        <p>explora</p>
+    </header>
+
+    <div id="controls">
+        <input id="pac-input" type="text" placeholder="Busca un lugar, barrio o ciudad... ">
+        
+        <div class="button-group">
+            <button onclick="irACasa()"> Casa</button>
+            <button onclick="localizarme()">Mi Ubicación</button>
+            <button onclick="cambiarVista()">Vista</button>
+            <button onclick="limpiarRuta()">Limpiar Ruta</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 10px; font-size: 13px; font-weight: bold; color: #d63384;">
+            FILTRAR POR CATEGORÍA:
+        </div>
+
+        <div class="button-group-filtros">
+            <button onclick="filtrarPorCategoria('todos')" class="btn-filtro">Todos</button>
+            <button onclick="filtrarPorCategoria('cultural')" class="btn-filtro"> Cultural</button>
+            <button onclick="filtrarPorCategoria('parque')" class="btn-filtro">Parques</button>
+            <button onclick="filtrarPorCategoria('comercio')" class="btn-filtro">Comercio</button>
+            <button onclick="filtrarPorCategoria('educacion')" class="btn-filtro">Educación</button>
+            <button onclick="filtrarPorCategoria('gastronomia')" class="btn-filtro">Gastro</button>
+            <button onclick="filtrarPorCategoria('religioso')" class="btn-filtro">Religioso</button>
+            <button onclick="filtrarPorCategoria('museo')" class="btn-filtro"> Museo</button>
+            <button onclick="filtrarPorCategoria('recreacion')" class="btn-filtro">Recreación</button>
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCXnsuSmeti6VRwO87jPDrFnHuGrrLO9T4&libraries=places,geometry&callback=initMap" async defer></script>
+    <script src="js/mapa.js"></script>
+
+</body>
+</html>

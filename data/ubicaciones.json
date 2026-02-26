@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Centro Histórico",
+    "lat": 4.5981,
+    "lng": -74.0758,
+    "mensaje": "Visita el corazón de Bogotá con sus monumentos históricos y arquitectura colonial. Una experiencia cultural imprescindible.",
+    "imagen": "https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=400&h=300&fit=crop",
+    "icono": "🏛️",
+    "categoria": "cultural"
+  },
+  {
+    "id": 2,
+    "nombre": "Parque Arvi",
+    "lat": 4.6121,
+    "lng": -74.0760,
+    "mensaje": "Un hermoso parque verde en el corazón de la ciudad, perfecto para caminar, relajarse y disfrutar de la naturaleza.",
+    "imagen": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=300&fit=crop",
+    "icono": "🌳",
+    "categoria": "parque"
+  },
+  {
+    "id": 3,
+    "nombre": "Centro Comercial La Dorada",
+    "lat": 4.6090,
+    "lng": -74.0885,
+    "mensaje": "Centro comercial moderno con tiendas, restaurantes y entretenimiento. El lugar perfecto para comprar y disfrutar.",
+    "imagen": "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=300&fit=crop",
+    "icono": "🛍️",
+    "categoria": "comercio"
+  },
+  {
+    "id": 4,
+    "nombre": "Biblioteca Distrital",
+    "lat": 4.6156,
+    "lng": -74.0759,
+    "mensaje": "Espacio dedicado a la promoción de la lectura y el acceso a la información. Abierto a toda la comunidad.",
+    "imagen": "https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=300&fit=crop",
+    "icono": "📚",
+    "categoria": "educacion"
+  },
+  {
+    "id": 5,
+    "nombre": "Restaurante Casa Vieja",
+    "lat": 4.6043,
+    "lng": -74.0695,
+    "mensaje": "Tradicional restaurante de comida típica colombiana. Ubicado en una casa colonial, ofrece auténtica experiencia gastronómica.",
+    "imagen": "https://images.unsplash.com/photo-1504674900975-89ec23a94d76?w=400&h=300&fit=crop",
+    "icono": "🍽️",
+    "categoria": "gastronomia"
+  },
+  {
+    "id": 6,
+    "nombre": "Iglesia de La Candelaria",
+    "lat": 4.5997,
+    "lng": -74.0785,
+    "mensaje": "Templo religioso histórico de gran importancia arquitectónica y espiritual. Joya del diseño colonial bogotano.",
+    "imagen": "https://images.unsplash.com/photo-1548625149-fc4a69d17017?w=400&h=300&fit=crop",
+    "icono": "⛪",
+    "categoria": "religioso"
+  },
+  {
+    "id": 7,
+    "nombre": "Museo del Oro",
+    "lat": 4.6010,
+    "lng": -74.0729,
+    "mensaje": "Museo que alberga la colección más importante de arte precolombino en oro del mundo. Una experiencia única.",
+    "imagen": "https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=300&fit=crop",
+    "icono": "🏺",
+    "categoria": "museo"
+  },
+  {
+    "id": 8,
+    "nombre": "Parque Metropolitano",
+    "lat": 4.6200,
+    "lng": -74.0600,
+    "mensaje": "Área verde extensa con senderos, ciclovías y zonas para picnic. Ideal para actividades al aire libre en familia.",
+    "imagen": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop",
+    "icono": "🚴",
+    "categoria": "recreacion"
+  }
+]

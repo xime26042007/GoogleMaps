@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parte 2 - Explorador de Mapas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #f06292, #d81b60);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card h2 {
+            color: #f06292;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #f8bbd0;
+            color: #d63384;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin: 5px 5px 5px 0;
+            font-weight: bold;
+        }
+        
+        .ubicaciones-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .ubicacion-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .ubicacion-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .ubicacion-imagen {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .ubicacion-info {
+            padding: 15px;
+        }
+        
+        .ubicacion-info h3 {
+            color: #f06292;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .ubicacion-info .categoria {
+            display: inline-block;
+            background: #f8bbd0;
+            color: #d63384;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .ubicacion-info p {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .botonera {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #f06292, #d81b60);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+            flex: 1;
+            min-width: 100px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #d81b60, #c2185b);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: #f8bbd0;
+            color: #d63384;
+        }
+        
+        .btn-secondary:hover {
+            background: #f48fb1;
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, rgba(240, 98, 146, 0.1), rgba(216, 27, 96, 0.05));
+            border-left: 4px solid #f06292;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .feature-box h3 {
+            color: #f06292;
+            margin-bottom: 10px;
+        }
+        
+        .feature-box ul {
+            margin-left: 20px;
+            color: #666;
+        }
+        
+        .feature-box li {
+            margin: 8px 0;
+        }
+        
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .comparison-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-box h3 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f06292;
+            color: #f06292;
+        }
+        
+        .comparison-box ul {
+            list-style: none;
+        }
+        
+        .comparison-box li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-box li:before {
+            content: "✓ ";
+            color: #4caf50;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .button-row a {
+            background: linear-gradient(135deg, #f06292, #d81b60);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+        }
+        
+        .button-row a:hover {
+            background: linear-gradient(135deg, #d81b60, #c2185b);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+        }
+        
+        .alert {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            color: #e65100;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #999;
+            border-top: 1px solid #eee;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+            
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+            
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🗺️ Parte 2: Múltiples Marcadores y Iconos Personalizados</h1>
+            <p>Google Maps + OpenStreetMap con Ubicaciones Dinámicas</p>
+        </header>
+
+        <!-- Botones principales -->
+        <div class="button-row">
+            <a href="index.html">🗺️ Ver Google Maps</a>
+            <a href="openstreetmap.html">🌐 Ver OpenStreetMap</a>
+            <a href="GUIA_ICONOS_POWERPOINT.md">📌 Crear Iconos PNG</a>
+        </div>
+
+        <!-- Requisitos completados -->
+        <section class="card" style="grid-column: 1/-1; margin-bottom: 0;">
+            <h2>✅ Requisitos Completados</h2>
+            <div class="badge">✓ Leer archivo JSON</div>
+            <div class="badge">✓ Múltiples marcadores</div>
+            <div class="badge">✓ Iconos personalizados</div>
+            <div class="badge">✓ Mensajes por marcador</div>
+            <div class="badge">✓ Imágenes diferentes</div>
+            <div class="badge">✓ Plataforma alternativa</div>
+        </section>
+
+        <!-- Características -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px; color: #f06292;">🎯 Características Principales</h2>
+        <div class="grid">
+            <div class="card">
+                <h2>📁 Lectura de Datos</h2>
+                <p>Se cargan <strong>8 ubicaciones</strong> desde <code>ubicaciones.json</code> con:</p>
+                <ul style="margin: 10px 0; margin-left: 20px;">
+                    <li>Coordenadas (lat/lng)</li>
+                    <li>Nombre y descripción</li>
+                    <li>Categoría</li>
+                    <li>Imagen URL</li>
+                    <li>Icono emoji</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>📌 Marcadores Dinámicos</h2>
+                <p>Cada ubicación genera:</p>
+                <ul style="margin: 10px 0; margin-left: 20px;">
+                    <li>Marcador personalizado</li>
+                    <li>Icono por categoría</li>
+                    <li>Ventana emergente</li>
+                    <li>Botones de acción</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🖼️ Imágenes Personalizadas</h2>
+                <p>Cada marcador incluye:</p>
+                <ul style="margin: 10px 0; margin-left: 20px;">
+                    <li>Foto de la ubicación</li>
+                    <li>Visible al hacer click</li>
+                    <li>Responsive (se adapta)</li>
+                    <li>Desde Unsplash</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🎨 Iconos Personalizables</h2>
+                <p><strong>Opción 1:</strong> URLs de Google Icons8</p>
+                <p><strong>Opción 2:</strong> PNG creados en PowerPoint</p>
+                <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Ver GUIA_ICONOS_POWERPOINT.md</p>
+            </div>
+
+            <div class="card">
+                <h2>🔍 Filtrado por Categoría</h2>
+                <p>Botones para mostrar:</p>
+                <ul style="margin: 10px 0; margin-left: 20px;">
+                    <li>Todas las ubicaciones</li>
+                    <li>Por categoría individual</li>
+                    <li>Actualización dinámica</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🌐 Dos Plataformas</h2>
+                <p><strong>Google Maps:</strong> Busca y rutas avanzadas</p>
+                <p><strong>OpenStreetMap:</strong> Abierto y sin costo</p>
+                <p style="font-size: 0.9em; color: #999; margin-top: 10px;">Elige según tu necesidad</p>
+            </div>
+        </div>
+
+        <!-- Ubicaciones de Ejemplo -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px; color: #f06292;">📍 Ubicaciones Incluidas</h2>
+        <div class="ubicaciones-grid">
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1489749798305-4fea3ba63d60?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Centro Histórico">
+                <div class="ubicacion-info">
+                    <h3>🏛️ Centro Histórico</h3>
+                    <div class="categoria">cultural</div>
+                    <p>Visita el corazón de Bogotá con monumentos históricos y arquitectura colonial.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Parque Arvi">
+                <div class="ubicacion-info">
+                    <h3>🌳 Parque Arvi</h3>
+                    <div class="categoria">parque</div>
+                    <p>Hermoso parque verde perfecto para caminar y disfrutar de la naturaleza.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Centro Comercial">
+                <div class="ubicacion-info">
+                    <h3>🛍️ Centro Comercial La Dorada</h3>
+                    <div class="categoria">comercio</div>
+                    <p>Centro moderno con tiendas, restaurantes y entretenimiento.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Biblioteca">
+                <div class="ubicacion-info">
+                    <h3>📚 Biblioteca Distrital</h3>
+                    <div class="categoria">educacion</div>
+                    <p>Espacio dedicado a la promoción de la lectura y acceso a información.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1504674900975-89ec23a94d76?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Restaurante">
+                <div class="ubicacion-info">
+                    <h3>🍽️ Restaurante Casa Vieja</h3>
+                    <div class="categoria">gastronomia</div>
+                    <p>Comida típica colombiana en una auténtica casa colonial.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1548625149-fc4a69d17017?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Iglesia">
+                <div class="ubicacion-info">
+                    <h3>⛪ Iglesia de La Candelaria</h3>
+                    <div class="categoria">religioso</div>
+                    <p>Templo histórico de gran importancia arquitectónica y espiritual.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Museo">
+                <div class="ubicacion-info">
+                    <h3>🏺 Museo del Oro</h3>
+                    <div class="categoria">museo</div>
+                    <p>Colección más importante de arte precolombino en oro del mundo.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ubicacion-card">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop" class="ubicacion-imagen" alt="Parque">
+                <div class="ubicacion-info">
+                    <h3>🚴 Parque Metropolitano</h3>
+                    <div class="categoria">recreacion</div>
+                    <p>Área verde con senderos, ciclovías y zonas para picnic.</p>
+                    <div class="botonera">
+                        <button class="btn" onclick="alert('📍 Ir a mapa')">Ir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparativa de plataformas -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px; color: #f06292;">⚖️ Comparativa: Google Maps vs OpenStreetMap</h2>
+        <div class="comparison">
+            <div class="comparison-box">
+                <h3>🔵 Google Maps</h3>
+                <ul>
+                    <li>Licencia comercial</li>
+                    <li>Requiere API Key</li>
+                    <li>Búsqueda avanzada</li>
+                    <li>Rutas precisas</li>
+                    <li>Tráfico en tiempo real</li>
+                    <li>Mejor cobertura</li>
+                    <li>Costo después cierto uso</li>
+                </ul>
+            </div>
+            <div class="comparison-box">
+                <h3>🟢 OpenStreetMap</h3>
+                <ul>
+                    <li>Licencia abierta</li>
+                    <li>Gratuito siempre</li>
+                    <li>Búsqueda básica</li>
+                    <li>Rutas disponibles</li>
+                    <li>Datos comunitarios</li>
+                    <li>Muy personalizable</li>
+                    <li>0 costo</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Instrucciones -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px; color: #f06292;">📖 Documentación Disponible</h2>
+        <div class="grid">
+            <div class="card">
+                <h2>README.md</h2>
+                <p>Explicación general de Google Maps API, tecnologías y referencias oficiales.</p>
+            </div>
+            <div class="card">
+                <h2>INSTRUCCIONES.md</h2>
+                <p>Guía paso a paso para ejecutar, configurar y personalizar la aplicación.</p>
+            </div>
+            <div class="card">
+                <h2>PARTE2.md</h2>
+                <p>Documentación específica de la Parte 2 con códigos y ejemplos detallados.</p>
+            </div>
+            <div class="card">
+                <h2>GUIA_ICONOS_POWERPOINT.md</h2>
+                <p>Cómo crear iconos PNG en PowerPoint y exportarlos correctamente.</p>
+            </div>
+            <div class="card">
+                <h2>EJEMPLOS_AVANZADOS.js</h2>
+                <p>10 ejemplos de código para extender funcionalidades del proyecto.</p>
+            </div>
+        </div>
+
+        <!-- Alerta importante -->
+        <div class="alert">
+            <strong>⚠️ Próximo Paso:</strong> Para usar tus propios iconos PNG creados en PowerPoint, sigue la guía en <strong>GUIA_ICONOS_POWERPOINT.md</strong> y reemplaza las URLs en <code>js/mapa.js</code>.
+        </div>
+
+        <!-- Funcionalidades -->
+        <h2 style="margin-top: 40px; margin-bottom: 20px; color: #f06292;">🎮 Funcionalidades Disponibles</h2>
+        <div class="feature-box">
+            <h3>Google Maps (index.html)</h3>
+            <ul>
+                <li>🏠 <strong>Casa:</strong> Vuelve al centro de Bogotá</li>
+                <li>📍 <strong>Mi Ubicación:</strong> Muestra tu posición (con GPS) + distancia a lugares</li>
+                <li>🗺️ <strong>Vista:</strong> Cambia entre 4 vistas (mapa, satélite, híbrida, terreno)</li>
+                <li>🗑️ <strong>Limpiar Ruta:</strong> Elimina ruta trazada</li>
+                <li>🔍 <strong>Búsqueda:</strong> Autocomplete para buscar lugares</li>
+                <li>📊 <strong>Filtros:</strong> Por categoría (cultural, parque, comercio, etc.)</li>
+                <li>🖼️ <strong>Imágenes:</strong> Cada marcador muestra foto al hacer click</li>
+                <li>🚗 <strong>Rutas:</strong> Calcula ruta desde tu ubicación</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>OpenStreetMap (openstreetmap.html)</h3>
+            <ul>
+                <li><strong>Centro:</strong> Vuelve a Bogotá</li>
+                <li><strong>Mi Ubicación:</strong> Obtiene tu posición con GPS</li>
+                <li><strong>Capa Fondo:</strong> Alterna entre 3 capas (OSM, satélite, topográfico)</li>
+                <li><strong>Ver Listado:</strong> Muestra lista de todas las ubicaciones</li>
+                <li><strong>Filtros:</strong> Mismas categorías que Google Maps</li>
+                <li><strong>Múltiples capas:</strong> Elige la mejor para tu caso</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <h2 style="color: #f06292; margin-bottom: 20px;">¿Listo para explorar?</h2>
+            <div class="button-row">
+                <a href="index.html"> Abrir Google Maps</a>
+                <a href="openstreetmap.html"> Abrir OpenStreetMap</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Explorador de Mapas - SENA Comercio y Turismo</p>
+        <p>Proyecto Educativo | Parte 1 + Parte 2 (Múltiples Marcadores e Iconos Personalizados)</p>
+    </footer>
+</body>
+</html>

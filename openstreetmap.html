@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explorador de Mapas - OpenStreetMap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+            color: #d63384;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f06292, #d81b60);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        
+        header p {
+            margin: 5px 0 0 0;
+            font-style: italic;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 10px;
+        }
+        
+        #controls {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        #pac-input {
+            width: 80%;
+            max-width: 500px;
+            padding: 15px 25px;
+            border: 3px solid #f8bbd0;
+            border-radius: 50px;
+            font-size: 1.1em;
+            outline: none;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(240, 98, 146, 0.2);
+        }
+        
+        #pac-input:focus {
+            border-color: #f06292;
+            box-shadow: 0 0 20px rgba(240, 98, 146, 0.5);
+            transform: scale(1.02);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            max-width: 100%;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #f06292, #d81b60);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin: 0;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(240, 98, 146, 0.3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: linear-gradient(135deg, #d81b60, #c2185b);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(240, 98, 146, 0.3);
+        }
+        
+        .button-group-filtros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            max-width: 95%;
+            padding: 10px;
+            background: rgba(248, 187, 208, 0.2);
+            border-radius: 15px;
+        }
+        
+        .btn-filtro {
+            padding: 8px 14px !important;
+            font-size: 0.7em !important;
+            font-weight: 600 !important;
+            background: linear-gradient(135deg, #f8bbd0, #f48fb1) !important;
+            transition: all 0.3s !important;
+        }
+        
+        .btn-filtro:hover {
+            background: linear-gradient(135deg, #f06292, #ec407a) !important;
+            transform: scale(1.05) !important;
+        }
+        
+        #map {
+            height: 600px;
+            width: 100%;
+            border-radius: 20px;
+            border: 5px solid #f8bbd0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            background-color: #eee;
+            margin-bottom: 20px;
+        }
+        
+        .leaflet-popup-content-wrapper {
+            border-radius: 10px !important;
+            background-color: white !important;
+        }
+        
+        .leaflet-popup-content {
+            margin: 0 !important;
+            width: auto !important;
+        }
+        
+        .popup-content {
+            font-family: sans-serif;
+            color: #d63384;
+        }
+        
+        .popup-content img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .popup-content h3 {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        
+        .popup-content .categoria {
+            display: inline-block;
+            background: #f8bbd0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            margin: 5px 0;
+        }
+        
+        .popup-content p {
+            margin: 8px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .popup-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .popup-buttons button {
+            flex: 1;
+            padding: 8px !important;
+            font-size: 12px !important;
+        }
+        
+        .info-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .info-panel h2 {
+            color: #d63384;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #999;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🗺️ Explorador de Mapas</h1>
+        <p>Versión OpenStreetMap + Leaflet</p>
+    </header>
+
+    <div class="container">
+        <div id="controls">
+            <input id="search-input" type="text" placeholder="Busca un lugar, barrio o ciudad...">
+            
+            <div class="button-group">
+                <button onclick="irAlCentro()">🏠 Centro</button>
+                <button onclick="miUbicacion()">📍 Mi Ubicación</button>
+                <button onclick="cambiarCapaFondo()">🎨 Capa Fondo</button>
+                <button onclick="mostrarListado()">📋 Ver Listado</button>
+            </div>
+
+            <div style="text-align: center; margin-top: 10px; font-size: 13px; font-weight: bold; color: #d63384;">
+                FILTRAR POR CATEGORÍA:
+            </div>
+
+            <div class="button-group-filtros">
+                <button onclick="filtrarPorCategoria('todos')" class="btn-filtro">✨ Todos</button>
+                <button onclick="filtrarPorCategoria('cultural')" class="btn-filtro">🏛️ Cultural</button>
+                <button onclick="filtrarPorCategoria('parque')" class="btn-filtro">🌳 Parques</button>
+                <button onclick="filtrarPorCategoria('comercio')" class="btn-filtro">🛍️ Comercio</button>
+                <button onclick="filtrarPorCategoria('educacion')" class="btn-filtro">📚 Educación</button>
+                <button onclick="filtrarPorCategoria('gastronomia')" class="btn-filtro">🍽️ Gastro</button>
+                <button onclick="filtrarPorCategoria('religioso')" class="btn-filtro">⛪ Religioso</button>
+                <button onclick="filtrarPorCategoria('museo')" class="btn-filtro">🏺 Museo</button>
+                <button onclick="filtrarPorCategoria('recreacion')" class="btn-filtro">🚴 Recreación</button>
+            </div>
+        </div>
+
+        <div id="map"></div>
+
+        <div id="listado-container" style="display: none;" class="info-panel">
+            <h2>📍 Ubicaciones Cercanas</h2>
+            <div id="listado-contenido"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Explorador de Mapas - OpenStreetMap | Datos © Contribuidores de OpenStreetMap</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.4.1/leaflet.markercluster.min.js"></script>
+    <script>
+        let map, ubicaciones = [];
+        let markerGroup = L.featureGroup();
+        const centerPos = [4.6097, -74.0817]; // Bogotá
+        let capaActual = 'osm';
+        let filtroActual = 'todos';
+
+        // Iconos personalizados por categoría
+        const iconosPorCategoria = {
+            cultural: '🏛️',
+            parque: '🌳',
+            comercio: '🛍️',
+            educacion: '📚',
+            gastronomia: '🍽️',
+            religioso: '⛪',
+            museo: '🏺',
+            recreacion: '🚴'
+        };
+
+        // Capas disponibles
+        const capas = {
+            osm: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap',
+                maxZoom: 19
+            }),
+            satelite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+                attribution: '© Esri',
+                maxZoom: 18
+            }),
+            topomap: L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenTopoMap',
+                maxZoom: 17
+            })
+        };
+
+        async function inicializar() {
+            // Cargar ubicaciones
+            const response = await fetch('data/ubicaciones.json');
+            ubicaciones = await response.json();
+
+            // Crear mapa
+            map = L.map('map').setView(centerPos, 13);
+            capas.osm.addTo(map);
+            markerGroup.addTo(map);
+
+            // Cargar marcadores
+            cargarMarcadores();
+
+            // Agregar control de búsqueda
+            agregarControlesMapa();
+        }
+
+        function cargarMarcadores() {
+            markerGroup.clearLayers();
+            
+            ubicaciones.forEach(ubicacion => {
+                if (filtroActual === 'todos' || ubicacion.categoria === filtroActual) {
+                    const icono = iconosPorCategoria[ubicacion.categoria] || '📍';
+                    
+                    const marker = L.marker([ubicacion.lat, ubicacion.lng], {
+                        title: ubicacion.nombre,
+                        icon: crearIconoPersonalizado(ubicacion.categoria)
+                    });
+
+                    const contenidoPopup = `
+                        <div class="popup-content" style="width: 320px;">
+                            <img src="${ubicacion.imagen}" alt="${ubicacion.nombre}" style="width: 100%; border-radius: 8px; margin-bottom: 10px;">
+                            <h3>${icono} ${ubicacion.nombre}</h3>
+                            <div class="categoria">${ubicacion.categoria.toUpperCase()}</div>
+                            <p>${ubicacion.mensaje}</p>
+                            <p style="font-size: 11px; color: #999;">📍 ${ubicacion.lat.toFixed(4)}, ${ubicacion.lng.toFixed(4)}</p>
+                            <div class="popup-buttons">
+                                <button onclick="irAUbicacion(${ubicacion.lat}, ${ubicacion.lng})">🗺️ Ir</button>
+                                <button onclick="copiarCoordenadas(${ubicacion.lat}, ${ubicacion.lng})">📋 Copiar</button>
+                            </div>
+                        </div>
+                    `;
+
+                    marker.bindPopup(contenidoPopup);
+                    markerGroup.addLayer(marker);
+                }
+            });
+        }
+
+        function crearIconoPersonalizado(categoria) {
+            const colores = {
+                cultural: '#8B4789',
+                parque: '#2E7D32',
+                comercio: '#F57C00',
+                educacion: '#1976D2',
+                gastronomia: '#D32F2F',
+                religioso: '#7B1FA2',
+                museo: '#FFB300',
+                recreacion: '#00838F'
+            };
+
+            return L.divIcon({
+                html: `<div style="background:${colores[categoria] || '#F06292'}; color:white; width:35px; height:35px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; border:3px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.3);">${iconosPorCategoria[categoria] || '📍'}</div>`,
+                iconSize: [35, 35],
+                popupAnchor: [0, -17]
+            });
+        }
+
+        function agregarControlesMapa() {
+            // Control de zoom
+            map.zoomControl.setPosition('bottomright');
+
+            // Control de escala
+            L.control.scale().addTo(map);
+        }
+
+        function irAlCentro() {
+            map.setView(centerPos, 13);
+        }
+
+        function miUbicacion() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(p => {
+                    const pos = [p.coords.latitude, p.coords.longitude];
+                    map.setView(pos, 15);
+
+                    L.marker(pos, {
+                        title: 'Mi ubicación',
+                        icon: L.divIcon({
+                            html: `<div style="background:#4285F4; color:white; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; border:3px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">📍</div>`,
+                            iconSize: [40, 40],
+                            popupAnchor: [0, -20]
+                        })
+                    }).addTo(map).bindPopup(`<b>Tu ubicación</b><br>${pos[0].toFixed(4)}, ${pos[1].toFixed(4)}`).openPopup();
+                }, () => {
+                    alert('❌ No se pudo obtener tu ubicación. Activa el GPS.');
+                });
+            }
+        }
+
+        function cambiarCapaFondo() {
+            const capasNombres = ['osm', 'satelite', 'topomap'];
+            const indiceActual = capasNombres.indexOf(capaActual);
+            const siguienteCapa = capasNombres[(indiceActual + 1) % capasNombres.length];
+            
+            // Remover capa actual
+            map.removeLayer(capas[capaActual]);
+            
+            // Agregar la siguiente
+            capas[siguienteCapa].addTo(map);
+            capaActual = siguienteCapa;
+            
+            const nombres = {
+                osm: 'OpenStreetMap',
+                satelite: 'Satélite (Esri)',
+                topomap: 'Topográfico'
+            };
+            
+            alert(`🎨 Capa cambiada a: ${nombres[capaActual]}`);
+        }
+
+        function filtrarPorCategoria(categoria) {
+            filtroActual = categoria;
+            cargarMarcadores();
+            alert(`Mostrando: ${categoria === 'todos' ? 'Todas las ubicaciones' : categoria.toUpperCase()}`);
+        }
+
+        function irAUbicacion(lat, lng) {
+            map.setView([lat, lng], 16);
+        }
+
+        function copiarCoordenadas(lat, lng) {
+            const texto = `${lat.toFixed(4)}, ${lng.toFixed(4)}`;
+            navigator.clipboard.writeText(texto);
+            alert(`✅ Coordenadas copiadas: ${texto}`);
+        }
+
+        function mostrarListado() {
+            const container = document.getElementById('listado-container');
+            const contenido = document.getElementById('listado-contenido');
+            
+            if (container.style.display === 'none') {
+                let html = '<ul style="list-style: none; padding: 0;">';
+                ubicaciones.forEach(u => {
+                    const icon = iconosPorCategoria[u.categoria];
+                    html += `<li style="padding:10px; border-bottom: 1px solid #eee; cursor:pointer;" onclick="irAUbicacion(${u.lat}, ${u.lng})">
+                        <b>${icon} ${u.nombre}</b><br>
+                        <small>${u.categoria} • ${u.lat.toFixed(4)}, ${u.lng.toFixed(4)}</small>
+                    </li>`;
+                });
+                html += '</ul>';
+                contenido.innerHTML = html;
+                container.style.display = 'block';
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        // Inicializar cuando cargue la página
+        window.addEventListener('load', inicializar);
+    </script>
+</body>
+</html>

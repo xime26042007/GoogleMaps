@@ -1,0 +1,132 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+    color: #d63384;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #f06292, #d81b60);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+}
+
+header p {
+    margin: 5px 0 0 0;
+    font-style: italic;
+}
+
+#map {
+    height: 500px;
+    width: 90%;
+    margin: 20px auto;
+    border-radius: 20px;
+    border: 5px solid #f8bbd0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    background-color: #eee;
+}
+
+#controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    text-align: center;
+}
+
+#pac-input {
+    width: 80%;
+    max-width: 500px;
+    padding: 15px 25px;
+    border: 3px solid #f8bbd0;
+    border-radius: 50px;
+    font-size: 1.1em;
+    outline: none;
+    transition: all 0.3s;
+    box-shadow: 0 2px 8px rgba(240, 98, 146, 0.2);
+}
+
+#pac-input:focus {
+    border-color: #f06292;
+    box-shadow: 0 0 20px rgba(240, 98, 146, 0.5);
+    transform: scale(1.02);
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 90%;
+}
+
+.button-group button {
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    letter-spacing: 1px;
+    padding: 12px 18px;
+}
+
+.button-group-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    max-width: 95%;
+    padding: 10px;
+    background: rgba(248, 187, 208, 0.2);
+    border-radius: 15px;
+}
+
+.btn-filtro {
+    padding: 8px 14px !important;
+    font-size: 0.7em !important;
+    font-weight: 600 !important;
+    background: linear-gradient(135deg, #f8bbd0, #f48fb1) !important;
+    transition: all 0.3s !important;
+}
+
+.btn-filtro:hover {
+    background: linear-gradient(135deg, #f06292, #ec407a) !important;
+    transform: scale(1.05) !important;
+}
+
+button {
+    background: linear-gradient(135deg, #f06292, #d81b60);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 0;
+    transition: all 0.3s;
+    box-shadow: 0 4px 12px rgba(240, 98, 146, 0.3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #d81b60, #c2185b);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(240, 98, 146, 0.4);
+}
+
+button:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(240, 98, 146, 0.3);
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: 2px solid #f8bbd0;
+    outline: none;
+}
